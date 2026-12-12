@@ -1,0 +1,35 @@
+import argparse
+import importlib
+
+# parse args
+parser = argparse.ArgumentParser()
+parser.add_argument(
+    "q", help="the question to solve, formatted as {{day}}.{{part}}, e.g. 2.1"
+)
+parser.add_argument("-t", "--test", help="run on sample input", action="store_true")
+args = parser.parse_args()
+
+# read q
+q = args.q.split(".")
+assert len(q) == 2, "question id not formatted correctly"
+
+# read day and part from q
+try:
+    day = f"{int(q[0]):02d}"
+except ValueError:
+    raise ValueError("day must be an integer") from None
+
+part = f"{q[1]}"
+assert part == "1" or part == "2", "advent of code q's are either part 1 or part 2"
+
+# get matching solve function
+try:
+    mod = importlib.import_module(f"sols.s{day}")
+    solve = getattr(mod, f"solve_p{part}")
+except ValueError:
+    raise ValueError("solve function not found for the given question") from None
+
+# open file and call solve
+with open(f"input/input{day}.txt") as f:
+    contents = [line.rstrip("\n") for line in f]
+    print(solve(contents))
