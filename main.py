@@ -6,7 +6,8 @@ parser = argparse.ArgumentParser()
 parser.add_argument(
     "q", help="the question to solve, formatted as {{day}}.{{part}}, e.g. 2.1"
 )
-parser.add_argument("-t", "--test", help="run on sample input", action="store_true")
+parser.add_argument("-t", "--test", help="run on sample input, stored in sample/sample{{day}}.txt", action="store_true")
+parser.add_argument("-i", "--input", help="run on provided input file, stored in sample/{{INPUT}}.txt")
 args = parser.parse_args()
 
 # read q
@@ -30,7 +31,13 @@ except ValueError:
     raise ValueError("solve function not found for the given question") from None
 
 # open file and call solve
-filename = f"sample/sample{day}.txt" if args.test else f"input/input{day}.txt"
+if args.input:
+    filename = f"sample/{args.input}"
+elif args.test:
+    filename = f"sample/sample{day}.txt"
+else:
+    filename = f"input/input{day}.txt"
+
 with open(filename) as f:
     contents = [line.rstrip("\n") for line in f]
     print(solve(contents))
