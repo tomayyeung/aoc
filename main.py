@@ -30,6 +30,7 @@ except ValueError:
     raise ValueError("solve function not found for the given question") from None
 
 # open file and call solve
-with open(f"input/input{day}.txt") as f:
+filename = f"sample/sample{day}.txt" if args.test else f"input/input{day}.txt"
+with open(filename) as f:
     contents = [line.rstrip("\n") for line in f]
     print(solve(contents))
