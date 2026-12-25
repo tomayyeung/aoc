@@ -35,4 +35,4 @@ def solve_p1(contents):
 
 
 def solve_p2(contents):
-    return solve_p1([''.join(contents)])
+    return solve_p1(["".join(contents)])
