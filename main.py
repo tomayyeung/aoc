@@ -6,8 +6,15 @@ parser = argparse.ArgumentParser()
 parser.add_argument(
     "q", help="the question to solve, formatted as {{day}}.{{part}}, e.g. 2.1"
 )
-parser.add_argument("-t", "--test", help="run on sample input, stored in sample/sample{{day}}.txt", action="store_true")
-parser.add_argument("-i", "--input", help="run on provided input file, stored in sample/{{INPUT}}.txt")
+parser.add_argument(
+    "-t",
+    "--test",
+    help="run on sample input, stored in sample/sample{{day}}.txt",
+    action="store_true",
+)
+parser.add_argument(
+    "-i", "--input", help="run on provided input file, stored in sample/{{INPUT}}.txt"
+)
 args = parser.parse_args()
 
 # read q

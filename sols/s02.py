@@ -19,6 +19,7 @@ def solve_p1(contents):
 
     return output
 
+
 def solve_p2(contents: list[str]):
     # greedy: place all r's, then all v's, etc
     assert len(contents) == 1, "expected one line of program"
