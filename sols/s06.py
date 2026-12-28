@@ -1,6 +1,7 @@
 import math
-from sols import dist
 from collections import defaultdict
+
+from sols import dist
 
 
 def read_connections(contents: list[str]) -> dict[int, set[int]]:
@@ -42,7 +43,6 @@ def solve_p1(contents):
 def solve_p2(contents):
     connections = read_connections(contents)
     n = int(math.sqrt(len(connections)))
-    print("n", n)
 
     # STEP 1: create grid from edges based on connections
     grid: list[list[int | None]] = [[None] * n for _ in range(n)]
@@ -54,35 +54,27 @@ def solve_p2(contents):
         next_r_r1 = 0
         for _ in range(n // 2):
             this_loop = set()
-            # print(grid)
+
             # find corner: off of where we finished in previous loop, or a random corner
             if curr_node:
-                # print(f"curr node: {curr_node}")
-                # print("connections", connections[curr_node])
-                # start = connections[curr_node].pop()
                 start = curr_node
             else:
                 start = None
                 for id, neighbors in connections.items():
                     if len(neighbors) == 2:
                         start = id
-                        # print("start", start)
                 assert start, f"no corner found at r: {r}; connections: {connections}"
 
             curr_node = start
             x, y = r, r
             for dx, dy in [(0, 1), (1, 0), (0, -1), (-1, 0)]:
-                for i in range(n - r * 2 - 1):
-                    print(r, i, x, y)
+                for _ in range(n - r * 2 - 1):
                     grid[x][y] = curr_node
                     this_loop.add(curr_node)
 
                     # if at the end of our loop, don't go next.
                     # instead go inside
                     if x == r + 1 and y == r:
-                        # print("end loop, curr =", curr_node)
-                        # print("neighbors:", connections[curr_node])
-                        # print("existing in connections:", list(connections.keys()))
                         for neighbor in connections[curr_node]:
                             # inside neighbor is the only one not removed from connections
                             if neighbor not in connections:
@@ -109,7 +101,6 @@ def solve_p2(contents):
                                 and y == r + 2
                                 and len(connections[neighbor]) == 4
                             ):
-                                print("next neighbor: ", neighbor)
                                 next_r_r1 = neighbor
 
                             # neighbor not in connections: previous edge
@@ -120,7 +111,6 @@ def solve_p2(contents):
                             ):
                                 continue
                             next = neighbor
-                    print(next)
                     connections[next].remove(
                         curr_node
                     )  # remove new edge's connections to curr_node
@@ -129,7 +119,6 @@ def solve_p2(contents):
 
                     x += dx
                     y += dy
-
 
             # remove all connections to this loop, so that next loop are now edges with <4 connections
             for node in connections:
@@ -141,9 +130,6 @@ def solve_p2(contents):
         grid[n // 2][n // 2] = middle
 
     build_grid()
-    # pprint.pp(grid)
-    # print(*grid, sep="\n")
-    # print(grid)
 
     # STEP 2: with the grid, calculate 3 distances from 3 points and solve for location
     # provided consts: given lights and their true locations
@@ -154,13 +140,6 @@ def solve_p2(contents):
     P2_TRUE = (29, 59)
     P3_TRUE = (56, 35)
     GOAL = 2026
-    # P1 = 1
-    # P2 = 2
-    # P3 = 3
-    # P1_TRUE = (11, 20)
-    # P2_TRUE = (10, 18)
-    # P3_TRUE = (12, 20)
-    # GOAL = 7
 
     # calculate grid -> true scale
     a_grid = b_grid = c_grid = goal_grid = ()
